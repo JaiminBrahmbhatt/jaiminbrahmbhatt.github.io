@@ -11,4 +11,4 @@ npm run deploy   # builds, then replaces ../index.html and ../assets
 
 - `src/content.ts` holds every word of the resume.
 - `src/theme.ts` holds the Astryx theme.
-- `src/figures.ts` holds the drawings. Each uses the same 88 strokes, so any one can turn into another.
+- `src/seals.ts` holds the engraved patterns, and `src/useEngraving.ts` moves them with scrolling and the pointer.

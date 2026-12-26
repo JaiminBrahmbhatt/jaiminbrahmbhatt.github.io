@@ -1,28 +1,28 @@
 import {defineTheme} from '@astryxdesign/core/theme';
 
-/** Warm paper, slate ink, clay accent. Values are [light, dark]. */
-export const paperTheme = defineTheme({
-  name: 'paper',
+/** Security-print inks: cobalt, rose and mint on white. Values are [light, dark]. */
+export const engravedTheme = defineTheme({
+  name: 'engraved',
   typography: {
     scale: {base: 16, ratio: 1.25},
-    body: {family: 'Hanken Grotesk', fallbacks: 'system-ui, sans-serif'},
-    heading: {family: 'Source Serif 4', fallbacks: 'Georgia, serif', weight: 'normal'},
+    body: {family: 'Archivo', fallbacks: 'system-ui, sans-serif'},
+    heading: {family: 'Archivo', fallbacks: 'system-ui, sans-serif', weight: 'semibold'},
   },
-  radius: {base: 5, multiplier: 1.4},
-  motion: {fast: 160, medium: 380, ratio: 0.75},
+  radius: {base: 2, multiplier: 1},
+  motion: {fast: 120, medium: 260, ratio: 0.75},
   tokens: {
-    '--color-accent': ['#141413', '#faf9f5'],
-    '--color-on-accent': ['#faf9f5', '#141413'],
-    '--color-background-body': ['#faf9f5', '#1f1e1d'],
-    '--color-background-surface': ['#faf9f5', '#1f1e1d'],
-    '--color-background-card': ['#ffffff', '#2a2927'],
-    '--color-background-muted': ['#f0eee6', '#302f2c'],
-    '--color-text-primary': ['#141413', '#faf9f5'],
-    '--color-text-secondary': ['#5e5d59', '#b5b2a8'],
-    '--color-text-accent': ['#9c4526', '#eb9f84'],
-    '--color-icon-accent': ['#9c4526', '#eb9f84'],
-    '--color-neutral': ['#e8e5da', '#403e3a'],
+    '--color-accent': ['#2230c9', '#ffc2d1'],
+    '--color-on-accent': ['#ffffff', '#0d1038'],
+    '--color-background-body': ['#ffffff', '#0d1038'],
+    '--color-background-surface': ['#ffffff', '#0d1038'],
+    '--color-background-card': ['#ffffff', '#171b52'],
+    '--color-background-muted': ['#ffe3ea', '#1b2060'],
+    '--color-text-primary': ['#0d1038', '#ffffff'],
+    '--color-text-secondary': ['#4d5078', '#bfc3ea'],
+    '--color-text-accent': ['#2230c9', '#ffc2d1'],
+    '--color-icon-accent': ['#2230c9', '#ffc2d1'],
+    '--color-neutral': ['#e6e8fb', '#2a307c'],
     '--text-large-weight': 'var(--font-weight-normal)',
-    '--color-border': ['#dedbd0', '#403e3a'],
+    '--color-border': ['#cfd2f0', '#343a86'],
   },
 });

@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.36",
-    "@fontsource-variable/hanken-grotesk": "^6.0.0",
-    "@fontsource-variable/source-serif-4": "^6.0.0",
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource/b612-mono": "^6.0.0",
     "@stylexjs/stylex": "^0.19.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
