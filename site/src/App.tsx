@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {Fragment, useEffect, useRef, useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Link} from '@astryxdesign/core/Link';
@@ -6,7 +6,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {Theme} from '@astryxdesign/core/theme';
 import {Token} from '@astryxdesign/core/Token';
 import {IdentityMap, Scene, projectArt} from './art';
-import {EARLIER, EMAIL, GITHUB, LINKEDIN, META_WORK, NEEDS, PATH, PROJECTS, SKILLS} from './content';
+import {EARLIER, EDUCATION, EMAIL, GITHUB, LINKEDIN, META_WORK, NEEDS, PATH, PROJECTS, PUBLICATIONS, RESUME_PDF, ROLE, SKILLS} from './content';
 import {engravedTheme} from './theme';
 
 const mail = `mailto:${EMAIL}`;
@@ -116,10 +116,11 @@ export function App() {
           <div className="wrap hero-grid">
             <Heading level={1} type="display-1">Jaimin Brahmbhatt</Heading>
             <div className="hero-text">
-              <p className="role">Senior Production Engineer, Identity &amp; Access Management at Meta</p>
+              <p className="role">{ROLE}</p>
               <p className="lede">I design and operate enterprise identity infrastructure at very large scale, turning one-off fixes into standards other teams build on by default. Reached senior level in under three years.</p>
               <p className="hero-links">
                 <a className="solid" href={mail}>{EMAIL}</a>
+                <a className="outline" href={RESUME_PDF} download>Resume PDF</a>
                 <a href={LINKEDIN} {...external}>LinkedIn</a>
                 <a href={GITHUB} {...external}>GitHub</a>
               </p>
@@ -183,16 +184,13 @@ export function App() {
         <section className="wrap block two" aria-label="Publications and education">
           <div>
             <Heading level={2} id="publications">Publications</Heading>
-            <Heading level={3}>A Conceptual Framework for a Blockchain-based Tax Payment Financial Service</Heading>
-            <p className="links"><Text color="secondary">IEEE CSCI 2021</Text><Link href="https://doi.org/10.1109/CSCI54926.2021.00296" isExternalLink hasUnderline>doi:10.1109/CSCI54926.2021.00296</Link></p>
-            <Text as="p" type="large">Peer-reviewed IEEE work on smart energy systems, ISEEIE 2022. The two papers have been cited 13 times as of May 2026, including by Indonesia’s Directorate General of Taxes and a research group at Kaunas University of Technology.</Text>
+            {PUBLICATIONS.map(p => p.title
+              ? <Fragment key={p.title}><Heading level={3}>{p.title}</Heading><p className="links"><Text color="secondary">{p.venue}</Text><Link href={p.link} isExternalLink hasUnderline>{p.linkText}</Link></p></Fragment>
+              : <Text key={p.text} as="p" type="large">{p.text}</Text>)}
           </div>
           <div>
             <Heading level={2} id="education">Education</Heading>
-            <Heading level={3}>M.S. in Computer Science</Heading>
-            <Text as="p" color="secondary">Texas A&amp;M University–Corpus Christi, 2021</Text>
-            <Heading level={3}>B.E. in Computer Engineering</Heading>
-            <Text as="p" color="secondary">Gujarat Technological University, 2019</Text>
+            {EDUCATION.map(e => <Fragment key={e.degree}><Heading level={3}>{e.degree}</Heading><Text as="p" color="secondary">{e.school}, {e.year}</Text></Fragment>)}
           </div>
         </section>
 
@@ -217,7 +215,7 @@ export function App() {
             <footer>
               <a href={LINKEDIN} {...external}>LinkedIn</a>
               <a href={GITHUB} {...external}>GitHub</a>
-              <button type="button" onClick={() => print()}>Print or save as PDF</button>
+              <a href={RESUME_PDF} download>Download resume (PDF)</a>
             </footer>
           </div>
         </section>

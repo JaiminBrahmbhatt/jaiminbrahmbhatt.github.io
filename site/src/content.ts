@@ -1,4 +1,6 @@
 export const EMAIL = 'hirejaimin@gmail.com';
+export const RESUME_PDF = 'Jaimin-Brahmbhatt-Resume.pdf';
+export const ROLE = 'Senior Production Engineer, Identity & Access Management at Meta';
 export const LINKEDIN = 'https://www.linkedin.com/in/jaimin-brahmbhatt';
 export const GITHUB = 'https://github.com/JaiminBrahmbhatt';
 
@@ -28,15 +30,27 @@ export const PATH = [
 
 const repo = (name: string) => `https://github.com/JaiminBrahmbhatt/${name}`;
 
-export const PROJECTS: {tag: string; name: string; text: string; links: [string, string][]}[] = [
-  {tag: 'Python, command line and MCP server', name: 'Global Entry Appointment Scanner', text: 'Watches for open Global Entry and NEXUS interview slots and alerts you by email, Slack, Discord or SMS. AI assistants can run it too, through its MCP server.', links: [['GitHub', repo('Global-Entry-Appointment-Scanner')], ['PyPI', 'https://pypi.org/project/global-entry-scanner/']]},
-  {tag: 'Community catalog', name: 'Muse Custom Connectors Catalog', text: 'A public, searchable catalog of community connector recipes for Muse, with safety rules and automated validation. Credentials never touch chat or the repo.', links: [['Live catalog', 'https://muse-custom-connectors.vercel.app'], ['GitHub', repo('muse-custom-connectors')]]},
-  {tag: 'Next.js web app', name: 'Data-Intensive Lab', text: 'Teaches distributed systems through written chapters, hand-built interactive visualizations, quizzes and flashcards.', links: [['GitHub', repo('data-intensive-lab')]]},
-  {tag: 'Go library', name: 'insta-go-sdk', text: 'A zero-dependency Go SDK for publishing images, reels and carousels to Instagram. It handles upload containers and status polling for you.', links: [['GitHub', repo('insta-go-sdk')], ['Go docs', 'https://pkg.go.dev/github.com/JaiminBrahmbhatt/insta-go-sdk']]},
+/** `brief` is the one-line version for the PDF. Projects without one appear only on the site. */
+export const PROJECTS: {tag: string; name: string; text: string; brief?: string; links: [string, string][]}[] = [
+  {tag: 'Python, command line and MCP server', name: 'Global Entry Appointment Scanner', text: 'Watches for open Global Entry and NEXUS interview slots and alerts you by email, Slack, Discord or SMS. AI assistants can run it too, through its MCP server.', brief: 'Python tool and MCP server that alerts you when interview slots open.', links: [['GitHub', repo('Global-Entry-Appointment-Scanner')], ['PyPI', 'https://pypi.org/project/global-entry-scanner/']]},
+  {tag: 'Community catalog', name: 'Muse Custom Connectors Catalog', text: 'A public, searchable catalog of community connector recipes for Muse, with safety rules and automated validation. Credentials never touch chat or the repo.', brief: 'Public catalog of connector recipes, with safety rules and automated validation.', links: [['Live catalog', 'https://muse-custom-connectors.vercel.app'], ['GitHub', repo('muse-custom-connectors')]]},
+  {tag: 'Next.js web app', name: 'Data-Intensive Lab', text: 'Teaches distributed systems through written chapters, hand-built interactive visualizations, quizzes and flashcards.', brief: 'Next.js app that teaches distributed systems with interactive visualizations.', links: [['GitHub', repo('data-intensive-lab')]]},
+  {tag: 'Go library', name: 'insta-go-sdk', text: 'A zero-dependency Go SDK for publishing images, reels and carousels to Instagram. It handles upload containers and status polling for you.', brief: 'Zero-dependency Go SDK for publishing images, reels and carousels to Instagram.', links: [['GitHub', repo('insta-go-sdk')], ['Go docs', 'https://pkg.go.dev/github.com/JaiminBrahmbhatt/insta-go-sdk']]},
   {tag: 'Go terminal app', name: 'Instagram Post Creator', text: 'Composes, schedules and publishes Instagram carousels from the terminal, with a second command-line version for scripts and AI agents.', links: [['GitHub', repo('Instagram_Post_Creator_TUI')]]},
   {tag: 'JavaScript web app', name: 'Tabi Tango', text: 'Japanese travel flashcards: 65 phrases, with spaced repetition that brings each one back just before you forget it.', links: [['Open the app', 'https://tabitango.netlify.app/'], ['GitHub', repo('tabi-tango')]]},
-  {tag: 'Open source contribution', name: 'slack-go contributions', text: 'Contributions to the widely used Go client for the Slack API, merged and shipped in a tagged release.', links: [['slack-go/slack', 'https://github.com/slack-go/slack']]},
-  {tag: 'Award, 2017', name: 'Android development', text: 'Google India Challenge Scholarship recipient, for an Android application used at scale.', links: []},
+  {tag: 'Open source contribution', name: 'slack-go contributions', text: 'Contributions to the widely used Go client for the Slack API, merged and shipped in a tagged release.', brief: 'Merged into the widely used Go client for the Slack API and shipped in a tagged release.', links: [['slack-go/slack', 'https://github.com/slack-go/slack']]},
+  {tag: 'Award, 2017', name: 'Android development', text: 'Google India Challenge Scholarship recipient, for an Android application used at scale.', brief: 'Google India Challenge Scholarship (2017), for an Android application used at scale.', links: []},
+];
+
+/** An entry with a title is a paper; one with only text is a note about the papers. */
+export const PUBLICATIONS: {title?: string; venue?: string; link?: string; linkText?: string; text?: string}[] = [
+  {title: 'A Conceptual Framework for a Blockchain-based Tax Payment Financial Service', venue: 'IEEE CSCI 2021', link: 'https://doi.org/10.1109/CSCI54926.2021.00296', linkText: 'doi:10.1109/CSCI54926.2021.00296'},
+  {text: 'Peer-reviewed IEEE work on smart energy systems, ISEEIE 2022. The two papers have been cited 13 times as of May 2026, including by Indonesia’s Directorate General of Taxes and a research group at Kaunas University of Technology.'},
+];
+
+export const EDUCATION = [
+  {degree: 'M.S. in Computer Science', school: 'Texas A&M University–Corpus Christi', year: '2021'},
+  {degree: 'B.E. in Computer Engineering', school: 'Gujarat Technological University', year: '2019'},
 ];
 
 export const SKILLS: [string, string[]][] = [

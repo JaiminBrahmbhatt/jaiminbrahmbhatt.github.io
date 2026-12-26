@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/prerender.tsx --outDir .ssr && node prerender.mjs",
-    "deploy": "npm run build && rm -rf ../assets && cp -r dist/index.html dist/assets ..",
+    "resume": "node resume.mjs",
+    "build": "npm run resume && vite build && vite build --ssr src/prerender.tsx --outDir .ssr && node prerender.mjs",
+    "deploy": "npm run build && rm -rf ../assets && cp -r dist/index.html dist/assets dist/*.pdf ..",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

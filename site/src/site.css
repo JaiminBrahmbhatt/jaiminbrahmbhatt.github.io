@@ -33,6 +33,8 @@ main h4{font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.12;letter-spacing:-.02e
 .hero-links a{color:inherit;font-weight:600;padding-block:12px;text-underline-offset:.25em}
 .hero-links .solid,.demo-button{background:var(--rose);color:var(--night);padding:13px 18px;border:0;border-radius:4px;font:600 1rem var(--sans);text-decoration:none;cursor:pointer}
 :is(.hero-links .solid,.demo-button):hover{background:#fff}
+.hero-links .outline{padding:13px 18px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--rose);color:var(--rose);text-decoration:none}
+.hero-links .outline:hover{background:var(--rose);color:var(--night)}
 .demo-button:disabled{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff;cursor:default}
 .demo{display:grid;gap:12px}
 .demo-art{position:relative;aspect-ratio:1;width:min(100%,max(300px,calc(100vh - 210px)));margin-inline:auto}
@@ -138,7 +140,7 @@ main h4{font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.12;letter-spacing:-.02e
   .demo-art{width:min(100%,520px)}
   .hero h1{font-size:clamp(2.6rem,12vw,6rem)}
   .hero-links{column-gap:14px}
-  .hero-links .solid{padding-inline:14px}
+  .hero-links :is(.solid,.outline){padding-inline:14px}
   .path{grid-template-columns:minmax(0,1fr)}
   .path li{border-top:0;border-left:3px solid light-dark(#2230c9,#aab2ff);padding:0 0 22px 20px}
   .path li:last-child{padding-bottom:0}
