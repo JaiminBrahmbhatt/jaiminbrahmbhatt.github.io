@@ -1,0 +1,26 @@
+{
+  "name": "jaimin-resume",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/prerender.tsx --outDir .ssr && node prerender.mjs",
+    "deploy": "npm run build && rm -rf ../assets && cp -r dist/index.html dist/assets ..",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.36",
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource-variable/source-serif-4": "^6.0.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
