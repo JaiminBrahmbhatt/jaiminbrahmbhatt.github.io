@@ -11,4 +11,4 @@ npm run deploy   # builds, then replaces ../index.html and ../assets
 
 - `src/content.ts` holds every word of the resume.
 - `src/theme.ts` holds the Astryx theme.
-- `src/seals.ts` holds the engraved patterns, and `src/useEngraving.ts` moves them with scrolling and the pointer.
+- `src/art.tsx` holds the security drawings. Their animations are the `a-` classes in `src/site.css`.

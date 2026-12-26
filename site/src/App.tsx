@@ -5,43 +5,19 @@ import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {Theme} from '@astryxdesign/core/theme';
 import {Token} from '@astryxdesign/core/Token';
+import {IdentityMap, Scene, projectArt} from './art';
 import {EARLIER, EMAIL, GITHUB, LINKEDIN, META_WORK, NEEDS, PATH, PROJECTS, SKILLS} from './content';
-import {drawBraid, drawSeal, sealFor, seals, type Seal} from './seals';
 import {engravedTheme} from './theme';
-import {useEngraving} from './useEngraving';
 
 const mail = `mailto:${EMAIL}`;
 const external = {target: '_blank', rel: 'me noopener noreferrer'};
 
 const PARTS = ['Sessions', 'Certificates', 'Devices', 'Apps'];
-const CORNERS = [[0.17, 0.17], [0.83, 0.17], [0.17, 0.83], [0.83, 0.83]];
-const WAVES = [seals.directory, seals.certificate, seals.agent, seals.governance];
 
-/** One identity seal tied to four others. Containing it cuts each tie and voids that seal. */
+/** Cuts off one identity a link at a time, then lets the visitor restore it. */
 function Containment() {
   const [cut, setCut] = useState(0);
   const [running, setRunning] = useState(false);
-  const amount = useRef([0, 0, 0, 0]);
-  const canvas = useEngraving(({c, w, spin, drawn, dt, still, inks}) => {
-    let busy = false;
-    c.lineWidth = Math.max(0.7, w / 640);
-    CORNERS.forEach(([x, y], i) => {
-      const goal = i < cut ? 1 : 0, now = amount.current[i];
-      amount.current[i] = still || Math.abs(goal - now) < 0.004 ? goal : now + (goal - now) * (1 - Math.exp(-5 * dt));
-      const v = amount.current[i];
-      if (v !== goal) busy = true;
-      const cx = w / 2, cy = w / 2, ux = Math.SQRT1_2 * Math.sign(x - 0.5), uy = Math.SQRT1_2 * Math.sign(y - 0.5);
-      const near = w * 0.238, far = w * 0.135;
-      c.globalAlpha = 1 - v * 0.5;
-      c.strokeStyle = inks[2];
-      drawBraid(c, cx + ux * near, cy + uy * near, x * w - ux * far, y * w - uy * far, w * 0.014, spin, v, drawn);
-      drawSeal(c, {x: x * w, y: y * w, size: w * 0.135, from: WAVES[i], to: WAVES[i], mix: 0, spin: -spin, inks: [inks[1], inks[1], inks[2]], drawn, flat: v, copies: 7, points: 260});
-      c.globalAlpha = 1;
-    });
-    const all = amount.current.reduce((a, b) => a + b, 0) / 4;
-    drawSeal(c, {x: w / 2, y: w / 2, size: w * 0.245, from: seals.hero, to: seals.containment, mix: all, spin, inks: [inks[0], inks[1], inks[2]], drawn});
-    return busy;
-  }, [cut]);
   useEffect(() => {
     if (!running) return;
     const id = setTimeout(() => {
@@ -53,10 +29,7 @@ function Containment() {
   const done = cut === PARTS.length;
   return (
     <figure className="demo">
-      <div className="demo-art">
-        <canvas ref={canvas} role="img" aria-label={done ? 'An identity seal, cut off from its sessions, certificates, devices and apps' : 'An identity seal tied to its sessions, certificates, devices and apps'} />
-        {PARTS.map((p, i) => <span key={p} className={`part part-${i}`}>{p}{i < cut && <b>Revoked</b>}</span>)}
-      </div>
+      <div className="demo-art"><IdentityMap cut={cut} /></div>
       <figcaption>
         <span aria-live="polite">{done ? 'Contained. Evidence kept for investigators.' : 'One identity, and everything it opens.'}</span>
         <button type="button" className="demo-button" disabled={running} onClick={() => (done ? setCut(0) : setRunning(true))}>{done ? 'Restore access' : 'Contain this identity'}</button>
@@ -68,19 +41,6 @@ function Containment() {
 function MetaWork() {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
-  const morph = useRef({from: seals.governance, to: seals.governance, mix: 1});
-  const canvas = useEngraving(({c, w, h, spin, drawn, dt, still, inks}) => {
-    const m = morph.current, goal = seals[META_WORK[active].seal];
-    if (m.to !== goal) {
-      // Start again from whichever seal the current blend is closer to.
-      morph.current = {from: m.mix > 0.5 ? m.to : m.from, to: goal, mix: 0};
-    }
-    const n = morph.current;
-    n.mix = still ? 1 : Math.min(1, n.mix + dt / 0.75);
-    const e = n.mix < 0.5 ? 4 * n.mix ** 3 : 1 - (2 - 2 * n.mix) ** 3 / 2;
-    drawSeal(c, {x: w / 2, y: h / 2, size: Math.min(w, h) * 0.49, from: n.from, to: n.to, mix: e, spin: spin + e * 1.2, inks, drawn});
-    return n.mix < 1;
-  }, [active]);
   useEffect(() => {
     let raf = 0;
     const read = () => {
@@ -106,7 +66,7 @@ function MetaWork() {
           </li>
         ))}
       </ol>
-      <div className="work-art"><canvas ref={canvas} aria-hidden="true" /></div>
+      <div className="work-art"><div className="panel"><Scene key={active} name={META_WORK[active].art} label={`Illustration for ${META_WORK[active].title}`} /></div></div>
     </div>
   );
 }
@@ -138,16 +98,6 @@ function Needs() {
     </section>
   );
 }
-
-function StillSeal({seal, className, copies, points}: {seal: Seal; className: string; copies?: number; points?: number}) {
-  const canvas = useEngraving(({c, w, spin, drawn, inks}) => {
-    drawSeal(c, {x: w / 2, y: w / 2, size: w * 0.49, from: seal, to: seal, mix: 0, spin, inks, drawn, copies, points});
-    return false;
-  }, []);
-  return <canvas className={className} ref={canvas} aria-hidden="true" />;
-}
-
-const PROJECT_SEALS = PROJECTS.map(p => sealFor(p.name));
 
 export function App() {
   return (
@@ -216,9 +166,9 @@ export function App() {
         <section className="wrap block" aria-labelledby="projects">
           <Heading level={2} id="projects">Selected public projects</Heading>
           <div className="projects">
-            {PROJECTS.map((p, i) => (
+            {PROJECTS.map(p => (
               <article key={p.name}>
-                <StillSeal className="project-seal" seal={PROJECT_SEALS[i]} copies={8} points={260} />
+                <svg className="art project-art" viewBox="0 0 400 400" aria-hidden="true">{projectArt[p.name]}</svg>
                 <div>
                   <Heading level={3}>{p.name}</Heading>
                   <Text as="p" color="secondary">{p.tag}</Text>
@@ -259,7 +209,7 @@ export function App() {
         </section>
 
         <section className="contact" aria-labelledby="contact">
-          <StillSeal className="contact-seal" seal={seals.certificate} />
+          <div className="contact-art"><Scene name="padlock" /></div>
           <div className="wrap">
             <Heading level={2} type="display-2" id="contact">Let’s talk identity security.</Heading>
             <p>The fastest way to reach me is email.</p>

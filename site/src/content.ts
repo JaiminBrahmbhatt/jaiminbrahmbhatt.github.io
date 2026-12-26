@@ -2,16 +2,16 @@ export const EMAIL = 'hirejaimin@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/jaimin-brahmbhatt';
 export const GITHUB = 'https://github.com/JaiminBrahmbhatt';
 
-/** `seal` names an engraved pattern in seals.ts. */
+/** `art` names a drawing in art.tsx. */
 export const META_WORK = [
-  {seal: 'governance', title: 'Access governance', text: 'Propagates access decisions from one central platform to the directory, productivity suite, and SaaS apps, keeping grants and removals consistent and auditable.'},
-  {seal: 'directory', title: 'Directory engineering', text: 'Built a shared sync framework, removed a long-standing limit on very large groups, and made access changes faster and far more reliable.'},
-  {seal: 'containment', title: 'Identity containment', text: 'Cuts off a compromised identity across sessions, certificates, devices, and apps within minutes. The account itself stays intact, preserving evidence for investigators, and access can be restored.'},
-  {seal: 'key', title: 'Phishing-resistant auth', text: 'Certificate-based workforce sign-in and automated hardware-bound credential lifecycles, including immediate revocation.'},
-  {seal: 'certificate', title: 'Certificate infrastructure', text: 'Rehabilitated a failing revocation service, then set a reliability and security standard now applied to new identity services by default.'},
-  {seal: 'agent', title: 'AI in identity security', text: 'Governed identities for AI agents, with least-privilege, deny-by-default policies and secrets that no person ever sees. Multi-agent incident investigation, and an AI bootcamp that shipped a dozen production security tools.'},
-  {seal: 'padlock', title: 'Access hygiene', text: 'Automated stale-account cleanup, least-privilege lockdown of privileged actions, and vaulted, narrowly scoped admin credentials.'},
-  {seal: 'book', title: 'Leadership', text: 'A weekly internal education series on identity protocols, running for more than two years; mentoring; and direct work with major identity vendors at enterprise scale.'},
+  {art: 'governance', title: 'Access governance', text: 'Propagates access decisions from one central platform to the directory, productivity suite, and SaaS apps, keeping grants and removals consistent and auditable.'},
+  {art: 'directory', title: 'Directory engineering', text: 'Built a shared sync framework, removed a long-standing limit on very large groups, and made access changes faster and far more reliable.'},
+  {art: 'containment', title: 'Identity containment', text: 'Cuts off a compromised identity across sessions, certificates, devices, and apps within minutes. The account itself stays intact, preserving evidence for investigators, and access can be restored.'},
+  {art: 'key', title: 'Phishing-resistant auth', text: 'Certificate-based workforce sign-in and automated hardware-bound credential lifecycles, including immediate revocation.'},
+  {art: 'certificate', title: 'Certificate infrastructure', text: 'Rehabilitated a failing revocation service, then set a reliability and security standard now applied to new identity services by default.'},
+  {art: 'agent', title: 'AI in identity security', text: 'Governed identities for AI agents, with least-privilege, deny-by-default policies and secrets that no person ever sees. Multi-agent incident investigation, and an AI bootcamp that shipped a dozen production security tools.'},
+  {art: 'padlock', title: 'Access hygiene', text: 'Automated stale-account cleanup, least-privilege lockdown of privileged actions, and vaulted, narrowly scoped admin credentials.'},
+  {art: 'book', title: 'Leadership', text: 'A weekly internal education series on identity protocols, running for more than two years; mentoring; and direct work with major identity vendors at enterprise scale.'},
 ] as const;
 
 export const EARLIER = [
