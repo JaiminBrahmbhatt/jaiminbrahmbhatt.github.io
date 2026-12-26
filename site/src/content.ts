@@ -4,22 +4,22 @@ export const ROLE = 'Senior Production Engineer, Identity & Access Management at
 export const LINKEDIN = 'https://www.linkedin.com/in/jaimin-brahmbhatt';
 export const GITHUB = 'https://github.com/JaiminBrahmbhatt';
 
-/** `art` names a drawing in art.tsx. */
+/** `art` names a drawing in art.tsx. `brief` is a shorter version for the PDF. */
 export const META_WORK = [
   {art: 'governance', title: 'Access governance', text: 'Propagates access decisions from one central platform to the directory, productivity suite, and SaaS apps, keeping grants and removals consistent and auditable.'},
   {art: 'directory', title: 'Directory engineering', text: 'Built a shared sync framework, removed a long-standing limit on very large groups, and made access changes faster and far more reliable.'},
   {art: 'containment', title: 'Identity containment', text: 'Cuts off a compromised identity across sessions, certificates, devices, and apps within minutes. The account itself stays intact, preserving evidence for investigators, and access can be restored.'},
-  {art: 'key', title: 'Phishing-resistant auth', text: 'Certificate-based workforce sign-in and automated hardware-bound credential lifecycles, including immediate revocation.'},
-  {art: 'certificate', title: 'Certificate infrastructure', text: 'Rehabilitated a failing revocation service, then set a reliability and security standard now applied to new identity services by default.'},
+  {art: 'key', title: 'Phishing-resistant auth', text: 'Certificate-based workforce sign-in and automated hardware-bound credential lifecycles, including immediate revocation.', brief: 'Certificate-based sign-in, and automated hardware-bound credentials with immediate revocation.'},
+  {art: 'certificate', title: 'Certificate infrastructure', text: 'Rehabilitated a failing revocation service, then set a reliability and security standard now applied to new identity services by default.', brief: 'Rescued a failing revocation service, then set the reliability and security standard for new services.'},
   {art: 'agent', title: 'AI in identity security', text: 'Governed identities for AI agents, with least-privilege, deny-by-default policies and secrets that no person ever sees. Multi-agent incident investigation, and an AI bootcamp that shipped a dozen production security tools.'},
-  {art: 'padlock', title: 'Access hygiene', text: 'Automated stale-account cleanup, least-privilege lockdown of privileged actions, and vaulted, narrowly scoped admin credentials.'},
+  {art: 'padlock', title: 'Access hygiene', text: 'Automated stale-account cleanup, least-privilege lockdown of privileged actions, and vaulted, narrowly scoped admin credentials.', brief: 'Automated stale-account cleanup, least-privilege lockdown, and vaulted, narrowly scoped admin credentials.'},
   {art: 'book', title: 'Leadership', text: 'A weekly internal education series on identity protocols, running for more than two years; mentoring; and direct work with major identity vendors at enterprise scale.'},
 ] as const;
 
-export const EARLIER = [
-  {title: 'Adjunct Faculty, Computing Sciences', org: 'Texas A&M University–Corpus Christi', when: 'Fall 2021', text: 'Taught core computer science courses to more than 60 students in my final semester of graduate school; offered a full-time adjunct position at the end of the term.'},
-  {title: 'Graduate & Research Assistant', org: 'Texas A&M University–Corpus Christi', when: '2020 – 2022', text: 'Machine-learning models of human behavior, neural networks for partial differential equations on HPC clusters, plus labs and recitations for core CS courses.'},
-  {title: 'Web Developer', org: 'Gujarat Technological University Innovation Council', when: '2017 – 2018', text: 'Built web systems for a university platform serving more than 50,000 students.'},
+export const EARLIER: {title: string; org: string; when: string; text: string; brief?: string}[] = [
+  {title: 'Adjunct Faculty, Computing Sciences', org: 'Texas A&M University–Corpus Christi', when: 'Fall 2021', text: 'Taught core computer science courses to more than 60 students in my final semester of graduate school, raising student engagement by 40%. Offered a full-time adjunct position at the end of the term.'},
+  {title: 'Graduate & Research Assistant', org: 'Texas A&M University–Corpus Christi', when: '2020 – 2022', text: 'Built an ensemble model of human behavior during Covid-19 with over 78% accuracy, and neural networks that solve partial differential equations on HPC clusters. Also led labs and recitations for core CS courses.'},
+  {title: 'Web Developer', org: 'Gujarat Technological University Innovation Council', when: '2017 – 2018', text: 'Built web systems for a university platform serving more than 50,000 students, using Java and AWS (RDS, ELB), and improved website load balancing by 60%.', brief: 'Built web systems in Java and AWS (RDS, ELB) for 50,000+ students, improving load balancing by 60%.'},
 ];
 
 export const PATH = [
@@ -39,6 +39,7 @@ export const PROJECTS: {tag: string; name: string; text: string; brief?: string;
   {tag: 'Go terminal app', name: 'Instagram Post Creator', text: 'Composes, schedules and publishes Instagram carousels from the terminal, with a second command-line version for scripts and AI agents.', links: [['GitHub', repo('Instagram_Post_Creator_TUI')]]},
   {tag: 'JavaScript web app', name: 'Tabi Tango', text: 'Japanese travel flashcards: 65 phrases, with spaced repetition that brings each one back just before you forget it.', links: [['Open the app', 'https://tabitango.netlify.app/'], ['GitHub', repo('tabi-tango')]]},
   {tag: 'Open source contribution', name: 'slack-go contributions', text: 'Contributions to the widely used Go client for the Slack API, merged and shipped in a tagged release.', brief: 'Merged into the widely used Go client for the Slack API and shipped in a tagged release.', links: [['slack-go/slack', 'https://github.com/slack-go/slack']]},
+  {tag: 'Android app, Java', name: 'WhatsApp Stickers App', text: 'Built and launched Counter Sticker, a free Android app with 240 Counter-Strike stickers for WhatsApp. More than 400,000 downloads, rated 4.3 stars on Google Play.', brief: 'Android app in Java, published on Google Play. More than 400,000 downloads, rated 4.3 stars.', links: [['Google Play', 'https://play.google.com/store/apps/details?id=com.jaiminbrahmbhatt.csgowastickers']]},
   {tag: 'Award, 2017', name: 'Android development', text: 'Google India Challenge Scholarship recipient, for an Android application used at scale.', brief: 'Google India Challenge Scholarship (2017), for an Android application used at scale.', links: []},
 ];
 
@@ -55,8 +56,10 @@ export const EDUCATION = [
 
 export const SKILLS: [string, string[]][] = [
   ['Identity & security', ['Identity & access management', 'Access governance', 'Active Directory & directory services', 'PKI & certificate lifecycle', 'FIDO2 & certificate-based auth', 'SSO & SaaS identity', 'AI agent identity']],
-  ['Engineering', ['Production engineering & reliability']],
-  ['Languages', ['Go', 'Python', 'Java', 'C++', 'SQL', 'JavaScript']],
+  ['Languages', ['Go', 'Python', 'Java', 'C++', 'SQL', 'JavaScript', 'Bash']],
+  ['Cloud & infrastructure', ['Production engineering & reliability', 'Linux', 'AWS (VPC, IAM, Lambda, S3, CloudFormation, ELB)', 'Git', 'HPC']],
+  ['Databases', ['PostgreSQL', 'MySQL', 'Amazon RDS', 'DynamoDB', 'MongoDB']],
+  ['Web & machine learning', ['React', 'REST APIs', 'Flask', 'Spring', 'TensorFlow', 'scikit-learn', 'pandas', 'NumPy']],
 ];
 
 /** What a visitor might be hiring for, and the entries above that speak to it. */

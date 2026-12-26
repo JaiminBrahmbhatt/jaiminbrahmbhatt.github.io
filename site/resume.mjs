@@ -17,8 +17,8 @@ const fill = {
   GITHUB: url(c.GITHUB),
   EXPERIENCE: [
     job('Senior Production Engineer, Identity & Access Management', `${joined} – Present`, 'Meta', `Production Engineer from ${moved}; Senior from ${senior}`,
-      c.META_WORK.map(w => `\\textbf{${tex(w.title)}:} ${tex(w.text)}`)),
-    ...c.EARLIER.map(e => `    \\resumeOneLine{\\textbf{${tex(e.title)}}, \\textit{${tex(e.org)}}}{${tex(e.when)}}\n${items([tex(e.text)])}`),
+      c.META_WORK.map(w => `\\textbf{${tex(w.title)}:} ${tex(w.brief ?? w.text)}`)),
+    ...c.EARLIER.map(e => `    \\resumeOneLine{\\textbf{${tex(e.title)}}, \\textit{${tex(e.org)}}}{${tex(e.when)}}\n${items([tex(e.brief ?? e.text)])}`),
   ].join('\n'),
   PROJECTS: c.PROJECTS.filter(p => p.brief).map(p => {
     const name = `\\textbf{${tex(p.name)}}`;
